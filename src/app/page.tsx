@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { createClient } from "@/lib/supabase/client";
 import { ArrowDown, ArrowRight, Clock3, Facebook, MapPin, Menu, MessageCircle, X } from "lucide-react";
 
-const products = [
-  { name: "Classic Pandesal", local: "Klasikong Pandesal", description: "Soft, fluffy, and perfect for your morning coffee.", localDescription: "Malambot at masarap ipares sa kape tuwing umaga.", price: 3, tag: "A morning favorite", image: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85" },
-  { name: "Spanish Bread", local: "Spanish Bread", description: "A tender bread roll with a sweet buttery filling.", localDescription: "Malambot na tinapay na may matamis at buttery na palaman.", price: 8, tag: "Sweet & comforting", image: "https://images.unsplash.com/photo-1608198093002-ad4e0054841b?auto=format&fit=crop&w=900&q=85" },
-  { name: "Cheese Bread", local: "Cheese Bread", description: "A soft-baked favorite with a cheesy finish.", localDescription: "Malambot na tinapay na may masarap na keso.", price: 10, tag: "Cheese lovers", image: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=900&q=85" },
-  { name: "Ensaymada", local: "Ensaymada", description: "A soft, buttery pastry topped with cheese and sugar.", localDescription: "Malambot at buttery na tinapay na may keso at asukal.", price: 15, tag: "Bakery classic", image: "https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=900&q=85" },
-  { name: "Classic Donut", local: "Klasikong Donut", description: "A soft, sweet treat for any time of the day.", localDescription: "Malambot at matamis na meryenda sa kahit anong oras.", price: 15, tag: "A little treat", image: "https://images.unsplash.com/photo-1551024506-0cc1a3b08e2d?auto=format&fit=crop&w=900&q=85" },
-  { name: "Loaf Bread", local: "Loaf Bread", description: "A dependable everyday loaf for the whole family.", localDescription: "Pang-araw-araw na tinapay para sa buong pamilya.", price: 45, tag: "For the family", image: "https://images.unsplash.com/photo-1589367920969-ab8e050bbb04?auto=format&fit=crop&w=900&q=85" }
-];
+type Product = {
+  id: string;
+  name: string;
+  description: string | null;
+  price: number | string;
+  image_url: string | null;
+};
+
+const fallbackProductImage = "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=900&q=85";
 
 const facebookUrl = process.env.NEXT_PUBLIC_FACEBOOK_URL || "https://www.facebook.com/epongsbakery";
 const messengerUrl = process.env.NEXT_PUBLIC_MESSENGER_URL || "https://www.messenger.com/t/816703738369231";
@@ -19,6 +21,36 @@ const mapsUrl = process.env.NEXT_PUBLIC_MAPS_URL || "https://maps.app.goo.gl/QRU
 export default function HomePage() {
   const [language, setLanguage] = useState<"en" | "fil">("en");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
+  const [productsError, setProductsError] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadProducts() {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase
+          .from("products")
+          .select("id, name, description, price, image_url")
+          .eq("is_available", true)
+          .order("created_at", { ascending: false });
+
+        if (error) throw error;
+        if (active) setProducts((data ?? []) as Product[]);
+      } catch (err) {
+        if (active) {
+          setProductsError(err instanceof Error ? err.message : "Unable to load the product catalog.");
+        }
+      } finally {
+        if (active) setProductsLoading(false);
+      }
+    }
+
+    loadProducts();
+    return () => { active = false; };
+  }, []);
   const fil = language === "fil";
   const nav = fil
     ? [{ label: "Mga Tinapay", href: "#products" }, { label: "Tungkol", href: "#about" }, { label: "Lokasyon", href: "#contact" }]
@@ -76,16 +108,23 @@ export default function HomePage() {
           <div><p className="eyebrow mb-4 text-[#b16b37]">{fil ? "Mga paborito ng lahat" : "Made for your everyday"}</p><h2 className="serif text-4xl tracking-tight text-[#49301f] md:text-5xl">{fil ? "Mula sa aming panaderya" : "Freshly baked favorites"}</h2><p className="mt-4 max-w-xl text-sm leading-7 text-[#806b57]">{fil ? "Tuklasin ang aming mga tinapay. Mag-message para sa tanong tungkol sa availability." : "Take a look at our bakery favorites. Send us a message to ask about today's availability."}</p></div>
           <a href={messengerUrl} target="_blank" rel="noreferrer" className="text-sm font-bold text-[#9a5d30] underline underline-offset-4">{fil ? "Magtanong sa Messenger" : "Ask about our bread"} <ArrowRight className="ml-1 inline" size={14}/></a>
         </div>
-        <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product, index) => <article key={product.name} className="group">
-            <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-[3px] bg-[#eadcc9]">
-              <img src={product.image} alt={product.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>
-              <span className="absolute left-4 top-4 bg-[#fbf7ef]/95 px-3 py-2 text-[9px] font-bold uppercase tracking-[.14em] text-[#795333]">{product.tag}</span>
-            </div>
-            <div className="flex items-start justify-between gap-3"><div><h3 className="serif text-2xl text-[#49301f]">{fil ? product.local : product.name}</h3><p className="mt-2 max-w-[270px] text-sm leading-6 text-[#806b57]">{fil ? product.localDescription : product.description}</p></div><p className="shrink-0 text-sm font-bold text-[#9a5d30]">₱{product.price.toFixed(2)}</p></div>
-          </article>)}
-        </div>
-        <p className="mt-10 text-center text-xs text-[#9a8774]">{fil ? "Paalala: Ang mga presyong nakalista ay pansamantalang sample lamang." : "Note: Listed prices are sample placeholders and must be confirmed by the bakery."}</p>
+        {productsLoading ? (
+          <p className="py-12 text-center text-sm text-[#806b57]">{fil ? "Kinukuha ang mga produkto..." : "Loading bakery favorites..."}</p>
+        ) : productsError ? (
+          <p role="alert" className="rounded-xl bg-[#f8e8df] px-5 py-4 text-sm text-[#8a3d25]">{fil ? "Hindi ma-load ang mga produkto sa ngayon." : "We could not load the product catalog right now. Please try again later."}</p>
+        ) : products.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-[#cbb69d] px-5 py-12 text-center text-sm text-[#806b57]">{fil ? "Wala pang produktong available. Bumalik muli sa susunod." : "There are no available products at the moment. Please check back soon."}</p>
+        ) : (
+          <div className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+            {products.map((product) => <article key={product.id} className="group">
+              <div className="relative mb-5 aspect-[4/3] overflow-hidden rounded-[3px] bg-[#eadcc9]">
+                <img src={product.image_url || fallbackProductImage} alt={product.name} loading="lazy" className="h-full w-full object-cover transition duration-700 group-hover:scale-105"/>
+                <span className="absolute left-4 top-4 bg-[#fbf7ef]/95 px-3 py-2 text-[9px] font-bold uppercase tracking-[.14em] text-[#795333]">{fil ? "Paborito ng panaderya" : "Bakery favorite"}</span>
+              </div>
+              <div className="flex items-start justify-between gap-3"><div><h3 className="serif text-2xl text-[#49301f]">{product.name}</h3><p className="mt-2 max-w-[270px] text-sm leading-6 text-[#806b57]">{product.description || (fil ? "Masarap na tinapay na inihanda nang may malasakit." : "A freshly prepared bakery favorite, made with care.")}</p></div><p className="shrink-0 text-sm font-bold text-[#9a5d30]">₱{Number(product.price).toFixed(2)}</p></div>
+            </article>)}
+          </div>
+        )}
       </section>
 
       <section id="about" className="bg-[#49301f] py-24 text-[#fbf7ef]">
