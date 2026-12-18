@@ -1,6 +1,7 @@
 "use client";
 
 import { FormEvent, useState } from "react";
+import Link from "next/link";
 import { createClient } from "@/lib/supabase/client";
 
 export type Product = {
@@ -180,7 +181,7 @@ export default function ProductsManager({ initialProducts }: { initialProducts: 
       <section>
         <div className="mb-4 flex items-end justify-between gap-3">
           <div><p className="eyebrow text-[#a66534]">Your catalog</p><h2 className="serif mt-1 text-2xl text-[#49301f]">{products.length} products</h2></div>
-          <a href="/" className="text-xs font-bold text-[#9a5d30] underline underline-offset-4">View website ↗</a>
+          <Link href="/" className="text-xs font-bold text-[#9a5d30] underline underline-offset-4">View website ↗</Link>
         </div>
         <div className="space-y-3">
           {products.length === 0 && <div className="rounded-2xl border border-dashed border-[#cbb69d] bg-[#fbf7ef] p-8 text-center text-sm text-[#806b57]">No products yet. Add your first bakery item using the form.</div>}
