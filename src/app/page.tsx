@@ -149,7 +149,7 @@ export default function HomePage() {
       </section>
 
       <footer className="bg-[#2f2118] py-9 text-[#e9d9c6]">
-        <div className="container-shell flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="serif text-2xl">Epong's Bakery</p><p className="mt-2 text-xs text-[#bca58c]">Barangay Labuyo, Tangub City, Philippines</p></div><p className="text-xs text-[#bca58c]">© {new Date().getFullYear()} Epong's Bakery. {fil ? "Ginawa nang may malasakit." : "Made with care."}</p></div>
+        <div className="container-shell flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="serif text-2xl">Epong&apos;s Bakery</p><p className="mt-2 text-xs text-[#bca58c]">Barangay Labuyo, Tangub City, Philippines</p></div><p className="text-xs text-[#bca58c]">© {new Date().getFullYear()} Epong&apos;s Bakery. {fil ? "Ginawa nang may malasakit." : "Made with care."}</p></div>
       </footer>
     </main>
   );
