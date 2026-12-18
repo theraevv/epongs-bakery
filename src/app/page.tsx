@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import Image from "next/image";
 import { ArrowDown, ArrowRight, Clock3, Facebook, MapPin, Menu, MessageCircle, X } from "lucide-react";
 
 type Product = {
@@ -61,7 +62,7 @@ export default function HomePage() {
       <header className="sticky top-0 z-50 border-b border-[#e9dece] bg-[#fbf7ef]/95 backdrop-blur">
         <div className="container-shell flex h-[76px] items-center justify-between">
           <a href="#" className="flex items-center gap-3" aria-label="Epong's Bakery home">
-            <div className="flex h-11 w-11 items-center justify-center rounded-full border-2 border-[#6b431e] bg-[#ed8b43] text-[10px] font-black tracking-tight text-[#352116]">EB</div>
+            <Image src="/epongs-bakery-logo.svg" alt="Epong\'s Bakery logo" width={56} height={56} priority className="h-14 w-14 object-contain" />
             <span className="serif text-[21px] font-bold leading-none text-[#49301f]">Epong's <span className="block pt-1 font-normal tracking-[.2em] text-[10px]">BAKERY</span></span>
           </a>
           <nav className="hidden items-center gap-9 md:flex">
@@ -69,7 +70,7 @@ export default function HomePage() {
           </nav>
           <div className="hidden items-center gap-3 md:flex">
             <button onClick={() => setLanguage(fil ? "en" : "fil")} className="rounded-full border border-[#d9c8b2] px-3 py-2 text-xs font-semibold text-[#654a34]">{fil ? "EN" : "FIL"}</button>
-            <a href={messengerUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#49301f] px-5 py-3 text-xs font-bold text-white transition hover:bg-[#76563c]">{fil ? "Mag-message" : "Message us"} <ArrowRight className="ml-2 inline" size={14}/></a>
+            <a href={messengerUrl} target="_blank" rel="noreferrer" className="rounded-full bg-[#e8b27e] px-5 py-3 text-xs font-bold text-[#49301f] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d99a62]">{fil ? "Mag-message" : "Message us"} <ArrowRight className="ml-2 inline" size={14}/></a>
           </div>
           <button className="md:hidden" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button>
         </div>
@@ -83,7 +84,7 @@ export default function HomePage() {
             <h1 className="serif max-w-[650px] text-5xl leading-[1.04] tracking-[-.045em] text-[#49301f] md:text-7xl">{fil ? <>Sarap na <em className="font-normal text-[#d87935]">bagong luto,</em> araw-araw.</> : <>A little warmth, <em className="font-normal text-[#d87935]">freshly baked</em> every day.</>}</h1>
             <p className="mt-7 max-w-[470px] text-base leading-8 text-[#765f4b]">{fil ? "Mga paboritong tinapay na inihanda nang may malasakit. Bisitahin kami sa Labuyo, Tangub City." : "Everyday bakery favorites, prepared with care and made to bring a little more joy to your table. Visit us in Labuyo, Tangub City."}</p>
             <div className="mt-9 flex flex-wrap gap-3">
-              <a href="#products" className="rounded-full bg-[#49301f] px-7 py-4 text-sm font-bold text-white transition hover:-translate-y-1 hover:bg-[#76563c]">{fil ? "Tingnan ang mga tinapay" : "Explore our bread"} <ArrowRight className="ml-2 inline" size={16}/></a>
+              <a href="#products" className="rounded-full bg-[#e8b27e] px-7 py-4 text-sm font-bold text-[#49301f] shadow-sm transition hover:-translate-y-1 hover:bg-[#d99a62]">{fil ? "Tingnan ang mga tinapay" : "Explore our bread"} <ArrowRight className="ml-2 inline" size={16}/></a>
               <a href={messengerUrl} target="_blank" rel="noreferrer" className="rounded-full border border-[#bda88f] px-7 py-4 text-sm font-bold text-[#49301f] transition hover:bg-white/50"><MessageCircle className="mr-2 inline" size={16}/>{fil ? "Magtanong" : "Ask us"}</a>
             </div>
             <div className="mt-14 flex items-center gap-3 text-xs text-[#856e58]"><span className="h-px w-10 bg-[#b99d7b]"/>{fil ? "Ginawa nang may malasakit sa bawat kagat" : "Made with care, enjoyed with every bite"}</div>
@@ -137,7 +138,7 @@ export default function HomePage() {
       <section id="contact" className="container-shell py-24">
         <div className="grid gap-12 md:grid-cols-[.9fr_1.1fr]">
           <div><p className="eyebrow mb-4 text-[#b16b37]">{fil ? "Bumisita sa amin" : "Come say hello"}</p><h2 className="serif text-4xl leading-tight text-[#49301f] md:text-5xl">{fil ? "Nasa malapit lang kami." : "Your neighborhood bakery."}</h2><p className="mt-5 text-sm leading-7 text-[#806b57]">{fil ? "Hanapin kami sa Barangay Labuyo, Tangub City. Masaya kaming makita kayo!" : "Find us in Barangay Labuyo, Tangub City. We would love to see you."}</p>
-            <a href={mapsUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#49301f] px-6 py-4 text-sm font-bold text-white transition hover:bg-[#76563c]"><MapPin size={16}/>{fil ? "Kumuha ng direksyon" : "Get directions"} <ArrowRight size={15}/></a>
+            <a href={mapsUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 rounded-full bg-[#e8b27e] px-6 py-4 text-sm font-bold text-[#49301f] shadow-sm transition hover:-translate-y-0.5 hover:bg-[#d99a62]"><MapPin size={16}/>{fil ? "Kumuha ng direksyon" : "Get directions"} <ArrowRight size={15}/></a>
           </div>
           <div className="bg-[#f1e7d9] p-8 md:p-10">
             <div className="mb-7 flex items-center gap-3"><Clock3 className="text-[#a66534]"/><h3 className="serif text-2xl text-[#49301f]">{fil ? "Oras ng operasyon" : "Opening hours"}</h3></div>
