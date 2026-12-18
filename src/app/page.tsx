@@ -90,12 +90,20 @@ export default function HomePage() {
             <div className="mt-14 flex items-center gap-3 text-xs text-[#856e58]"><span className="h-px w-10 bg-[#b99d7b]"/>{fil ? "Ginawa nang may malasakit sa bawat kagat" : "Made with care, enjoyed with every bite"}</div>
           </div>
           <div className="relative mx-auto w-full max-w-[540px]">
-            <div className="absolute -inset-5 rounded-[48%_48%_8%_8%] border border-[#c8a985]"/>
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[48%_48%_8%_8%] bg-[#dfc5a4]">
-              <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1200&q=90" alt="Freshly baked artisan bread" className="h-full w-full object-cover"/>
+            <div className="absolute -inset-3 rounded-[32px] border border-[#c8a985]"/>
+            <div className="relative aspect-[16/10] overflow-hidden rounded-[24px] bg-[#dfc5a4]">
+              <img
+                src="/epongs-bakery-storefront.webp"
+                alt="Epong's Bakery storefront with its logo visible"
+                className="h-full w-full object-cover object-[22%_center]"
+              />
               <div className="absolute bottom-5 left-5 rounded-2xl bg-[#fbf7ef]/95 px-5 py-4 shadow-lg">
-                <p className="eyebrow text-[#a66534]">{fil ? "Laging sariwa" : "Fresh from the oven"}</p>
-                <p className="serif mt-1 text-xl text-[#49301f]">{fil ? "Para sa bawat araw" : "Made for everyday moments"}</p>
+                <p className="eyebrow text-[#a66534]">
+                  {fil ? "Laging sariwa" : "Fresh from the oven"}
+                </p>
+                <p className="serif mt-1 text-xl text-[#49301f]">
+                  {fil ? "Para sa bawat araw" : "Made for everyday moments"}
+                </p>
               </div>
             </div>
             <div className="absolute -right-2 top-10 flex h-24 w-24 rotate-12 flex-col items-center justify-center rounded-full bg-[#e98a43] text-center text-[#49301f] shadow-lg md:-right-8"><span className="serif text-2xl">♥</span><span className="eyebrow text-[8px]">{fil ? "Gawang may puso" : "Baked with love"}</span></div>
@@ -149,7 +157,18 @@ export default function HomePage() {
       </section>
 
       <footer className="bg-[#2f2118] py-9 text-[#e9d9c6]">
-        <div className="container-shell flex flex-col justify-between gap-5 md:flex-row md:items-center"><div><p className="serif text-2xl">Epong's Bakery</p><p className="mt-2 text-xs text-[#bca58c]">Barangay Labuyo, Tangub City, Philippines</p></div><p className="text-xs text-[#bca58c]">© {new Date().getFullYear()} Epong's Bakery. {fil ? "Ginawa nang may malasakit." : "Made with care."}</p></div>
+                <div className="container-shell flex flex-col justify-between gap-5 md:flex-row md:items-center">
+          <div>
+            <p className="serif text-2xl">Epong&apos;s Bakery</p>
+            <p className="mt-2 text-xs text-[#bca58c]">
+              Barangay Labuyo, Tangub City, Philippines  
+            </p>
+          </div>
+          <p className="text-xs text-[#bca58c]">
+            © {new Date().getFullYear()} Epong&apos;s Bakery.{" "}
+            {fil ? "Ginawa nang may malasakit." : "Made with care."}
+          </p>
+        </div>
       </footer>
     </main>
   );
