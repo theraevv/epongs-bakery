@@ -63,7 +63,7 @@ export default function HomePage() {
         <div className="container-shell flex h-[76px] items-center justify-between">
           <a href="#" className="flex items-center gap-3" aria-label="Epong's Bakery home">
             <Image src="/epongs-bakery-logo.svg" alt="Epong\'s Bakery logo" width={56} height={56} priority className="h-14 w-14 object-contain" />
-            <span className="serif text-[21px] font-bold leading-none text-[#49301f]">Epong's <span className="block pt-1 font-normal tracking-[.2em] text-[10px]">BAKERY</span></span>
+            <span className="serif text-[21px] font-bold leading-none text-[#49301f]">Epong&apos;s <span className="block pt-1 font-normal tracking-[.2em] text-[10px]">BAKERY</span></span>
           </a>
           <nav className="hidden items-center gap-9 md:flex">
             {nav.map((item) => <a key={item.href} href={item.href} className="text-sm text-[#6f5947] transition hover:text-[#d87935]">{item.label}</a>)}
@@ -131,7 +131,7 @@ export default function HomePage() {
       <section id="about" className="bg-[#49301f] py-24 text-[#fbf7ef]">
         <div className="container-shell grid gap-12 md:grid-cols-2 md:items-center">
           <div><p className="eyebrow mb-5 text-[#e9a46d]">{fil ? "Ang aming kuwento" : "A little about us"}</p><h2 className="serif text-4xl leading-tight md:text-5xl">{fil ? <>Simpleng saya sa bawat <em className="font-normal text-[#e9a46d]">kagat.</em></> : <>Simple joys, made one <em className="font-normal text-[#e9a46d]">bake</em> at a time.</>}</h2></div>
-          <div><p className="text-sm leading-8 text-[#e0cdb8]">{fil ? "Sa Epong's Bakery, naniniwala kami na ang masarap na tinapay ay bahagi ng masasayang sandali sa araw-araw. Halina't bumisita at tikman ang aming mga paninda." : "At Epong's Bakery, we believe good bread belongs in life's everyday moments. Whether it is a quick breakfast, an afternoon snack, or something to share at home, we are happy to be part of your day."}</p><a href={messengerUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#f0b47f]">{fil ? "Kumustahin kami" : "Say hello"} <ArrowRight size={16}/></a></div>
+          <div><p className="text-sm leading-8 text-[#e0cdb8]">{fil ? "Sa Epong's Bakery, naniniwala kami na ang masarap na tinapay ay bahagi ng masasayang sandali sa araw-araw. Halina&apos;t bumisita at tikman ang aming mga paninda." : "At Epong&apos;s Bakery, we believe good bread belongs in life&apos;s everyday moments. Whether it is a quick breakfast, an afternoon snack, or something to share at home, we are happy to be part of your day."}</p><a href={messengerUrl} target="_blank" rel="noreferrer" className="mt-7 inline-flex items-center gap-2 text-sm font-bold text-[#f0b47f]">{fil ? "Kumustahin kami" : "Say hello"} <ArrowRight size={16}/></a></div>
         </div>
       </section>
 
